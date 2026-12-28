@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>WareHub — About</title>
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a> |
+    <a href="/about.html">About</a> |
+    <a href="/cgi-bin/list.sh">Inventory</a> |
+    <a href="/add.html">Add Product</a> |
+    <a href="/move.html">Stock In / Out</a> |
+    <a href="/cgi-bin/alerts.sh">Alerts</a> |
+    <a href="/cgi-bin/status.sh">Status</a>
+  </nav>
+  <hr>
+  <h1>About WareHub Lite</h1>
+  <p>An Operating Systems course project combining core Linux utilities, networking, web servers, and inter-process communication.</p>
+
+  <h2>System Components</h2>
+  <ul>
+    <li>Web server serving static HTML pages and executing CGI scripts</li>
+    <li>Bash CGI scripts handling HTTP requests via <code>QUERY_STRING</code></li>
+    <li>Socket daemon (<code>ncat</code>) isolating database credentials and access</li>
+    <li>Background worker reading a FIFO queue for asynchronous low-stock alerts</li>
+    <li>MariaDB database storing product inventory</li>
+  </ul>
+
+  <h2>Technology Stack</h2>
+  <table border="1" cellpadding="6" cellspacing="0">
+    <tr>
+      <th>Component</th>
+      <th>Technology</th>
+    </tr>
+    <tr>
+      <td>HTTP Server</td>
+      <td>Apache 2 (mod_cgid)</td>
+    </tr>
+    <tr>
+      <td>Backend / CGI</td>
+      <td>Bash scripts</td>
+    </tr>
+    <tr>
+      <td>IPC / Sockets</td>
+      <td>TCP 127.0.0.1:7000 (ncat)</td>
+    </tr>
+    <tr>
+      <td>Event Queue</td>
+      <td>Named pipe (FIFO) + flock</td>
+    </tr>
+    <tr>
+      <td>Database</td>
+      <td>MariaDB</td>
+    </tr>
+  </table>
+</body>
+</html>
