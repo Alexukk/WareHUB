@@ -2,21 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>WareHub — Home</title>
+  <title>WareHub</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <nav>
-    <a href="/">Home</a> |
-    <a href="/about.html">About</a> |
-    <a href="/cgi-bin/list.sh">Inventory</a> |
-    <a href="/add.html">Add Product</a> |
-    <a href="/move.html">Stock In / Out</a> |
-    <a href="/cgi-bin/alerts.sh">Alerts</a> |
+    <a href="/">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/cgi-bin/list.sh">Inventory</a>
+    <a href="/add.html">Add</a>
+    <a href="/move.html">Move</a>
+    <a href="/cgi-bin/alerts.sh">Alerts</a>
     <a href="/cgi-bin/status.sh">Status</a>
   </nav>
-  <hr>
-  <h1>WareHub Lite</h1>
-  <p>Minimal warehouse inventory web application built with Apache, Bash CGI scripts, a socket daemon, and MariaDB.</p>
-  <p>Use the navigation bar above to view stock levels, add products, record stock movements, or check system status.</p>
+  <h1>WareHub</h1>
+  <p>Basic warehouse inventory panel built for an OS course project.</p>
+  <ul>
+    <li><a href="/cgi-bin/list.sh">Inventory</a> — current stock and delete action</li>
+    <li><a href="/add.html">Add</a> — add a new product</li>
+    <li><a href="/move.html">Move</a> — stock in / out</li>
+    <li><a href="/cgi-bin/alerts.sh">Alerts</a> — low-stock items and FIFO worker log</li>
+    <li><a href="/cgi-bin/status.sh">Status</a> — uptime, disk usage, open ports</li>
+  </ul>
 </body>
 </html>

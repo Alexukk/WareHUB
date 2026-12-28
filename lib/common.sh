@@ -16,18 +16,18 @@ html_head() {
 <head>
   <meta charset="utf-8">
   <title>WareHub — $(printf '%s' "$title" | html_escape)</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <nav>
-    <a href="/">Home</a> |
-    <a href="/about.html">About</a> |
-    <a href="/cgi-bin/list.sh">Inventory</a> |
-    <a href="/add.html">Add Product</a> |
-    <a href="/move.html">Stock In / Out</a> |
-    <a href="/cgi-bin/alerts.sh">Alerts</a> |
+    <a href="/">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/cgi-bin/list.sh">Inventory</a>
+    <a href="/add.html">Add</a>
+    <a href="/move.html">Move</a>
+    <a href="/cgi-bin/alerts.sh">Alerts</a>
     <a href="/cgi-bin/status.sh">Status</a>
   </nav>
-  <hr>
   <h1>$(printf '%s' "$title" | html_escape)</h1>
 HTML
 }
