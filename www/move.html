@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>WareHub — Stock In / Out</title>
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a> |
+    <a href="/about.html">About</a> |
+    <a href="/cgi-bin/list.sh">Inventory</a> |
+    <a href="/add.html">Add Product</a> |
+    <a href="/move.html">Stock In / Out</a> |
+    <a href="/cgi-bin/alerts.sh">Alerts</a> |
+    <a href="/cgi-bin/status.sh">Status</a>
+  </nav>
+  <hr>
+  <h1>Stock In / Out</h1>
+  <form method="get" action="/cgi-bin/move.sh">
+    <p>
+      <label>Product ID: <input type="number" name="id" min="1" required></label>
+    </p>
+    <p>
+      <label>Quantity: <input type="number" name="qty" min="1" value="1" required></label>
+    </p>
+    <p>
+      <label>Type:
+        <select name="type">
+          <option value="in">IN (Receive)</option>
+          <option value="out">OUT (Dispatch)</option>
+        </select>
+      </label>
+    </p>
+    <p>
+      <button type="submit">Submit</button>
+    </p>
+  </form>
+</body>
+</html>

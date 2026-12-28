@@ -43,3 +43,20 @@ HTML
 db_query() {
     mysql --defaults-extra-file=/opt/warehouse/db.cnf -N -B -e "$1" 2>&1
 }
+
+urldecode() {
+    local s="${1//+/ }"
+    printf '%b' "${s//%/\\x}"
+}
+
+get_param() {
+    local key="$1"
+    local pair
+    local IFS='&'
+    for pair in $QUERY_STRING; do
+        if [ "${pair%%=*}" = "$key" ]; then
+            urldecode "${pair#*=}"
+            return
+        fi
+    done
+}
