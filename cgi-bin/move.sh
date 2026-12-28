@@ -22,39 +22,23 @@ if [ "$type" != "in" ] && [ "$type" != "out" ]; then
     exit 0
 fi
 
-# Naive version (Step 5): read -> check -> write (vulnerable to race condition, fixed in Step 7)
-current="$(db_query "SELECT qty FROM products WHERE id = $id;")"
-if [[ $current == ERROR* ]]; then
-    echo "<p>$(printf '%s' "$current" | html_escape)</p>"
-    html_foot
-    exit 0
-fi
-
-if [ -z "$current" ]; then
-    echo "<p>RESULT: NOT_FOUND</p>"
-    html_foot
-    exit 0
-fi
-
 if [ "$type" = "in" ]; then
-    new_qty=$((current + qty))
-    out="$(db_query "UPDATE products SET qty = $new_qty WHERE id = $id;")"
+    out="$(db_query "UPDATE products SET qty = qty + $qty WHERE id = $id; SELECT ROW_COUNT();")"
     if [[ $out == ERROR* ]]; then
         echo "<p>$(printf '%s' "$out" | html_escape)</p>"
+    elif [ "$out" = "1" ]; then
+        echo "<p>RESULT: OK (id=$id, +$qty)</p>"
     else
-        echo "<p>RESULT: OK (id=$id, $current -&gt; $new_qty)</p>"
+        echo "<p>RESULT: NOT_FOUND (id=$id)</p>"
     fi
 else
-    if [ "$current" -lt "$qty" ]; then
-        echo "<p>RESULT: NOT_ENOUGH (available=$current, requested=$qty)</p>"
+    out="$(db_query "UPDATE products SET qty = qty - $qty WHERE id = $id AND qty >= $qty; SELECT ROW_COUNT();")"
+    if [[ $out == ERROR* ]]; then
+        echo "<p>$(printf '%s' "$out" | html_escape)</p>"
+    elif [ "$out" = "1" ]; then
+        echo "<p>RESULT: OK (id=$id, -$qty)</p>"
     else
-        new_qty=$((current - qty))
-        out="$(db_query "UPDATE products SET qty = $new_qty WHERE id = $id;")"
-        if [[ $out == ERROR* ]]; then
-            echo "<p>$(printf '%s' "$out" | html_escape)</p>"
-        else
-            echo "<p>RESULT: OK (id=$id, $current -&gt; $new_qty)</p>"
-        fi
+        echo "<p>RESULT: NOT_ENOUGH (id=$id, requested=$qty)</p>"
     fi
 fi
 
