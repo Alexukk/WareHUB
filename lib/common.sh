@@ -39,9 +39,8 @@ html_foot() {
 HTML
 }
 
-# Temporary direct DB access (will be replaced with socket daemon in Step 6)
 db_query() {
-    mysql --defaults-extra-file=/opt/warehouse/db.cnf -N -B -e "$1" 2>&1
+    printf "%s\n" "$1" | ncat 127.0.0.1 7000 || echo "ERROR: db daemon unavailable"
 }
 
 urldecode() {
